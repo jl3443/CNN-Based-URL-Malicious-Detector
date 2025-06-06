@@ -1,0 +1,7 @@
+log_file,best_step,best_accuracy
+malicious_phishing_bs256val_logs.csv,500,0.948718
+malicious_bs128_v3val_logs.csv,2450,0.945607
+full_datasetval_logs.csv,85000,0.9560481
+formatted_test_bs256val_logs.csv,2500,0.9484536
+full_dataset_bs256val_logs.csv,87000,0.959429
+malicious_bs128_v2val_logs.csv,4500,0.9549498

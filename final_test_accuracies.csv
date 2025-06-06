@@ -1,0 +1,6 @@
+result_file,checkpoint_dir,accuracy
+/home/kylelu/llama/runs/test_result_65w/results.txt,/home/kylelu/llama/runs/test_result_65w,
+/home/kylelu/llama/runs/B_A_test/results.txt,/home/kylelu/llama/runs/B_A_test,
+/home/kylelu/llama/runs/test_result_on_cleaned_malicious_test/results.txt,/home/kylelu/llama/runs/test_result_on_cleaned_malicious_test,
+/home/kylelu/llama/runs/test_result_datasetC_on_modelA/results.txt,/home/kylelu/llama/runs/test_result_datasetC_on_modelA,
+/home/kylelu/llama/runs/test_result_from_formatted_train/results.txt,/home/kylelu/llama/runs/test_result_from_formatted_train,
