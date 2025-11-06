@@ -1,20 +1,26 @@
-# URL Classifier - Malicious URL Detection System
+# 🔒 URL Classifier - Malicious URL Detection System
 
-A deep learning-based URL classification system that detects malicious URLs using URLNet architecture. This project provides both a web interface and command-line interface for real-time URL security analysis.
+A deep learning-based URL classification system that detects malicious URLs using the URLNet architecture. This project provides both a modern web interface and command-line interface for real-time URL security analysis.
 
-## 🎯 Features
+![Python](https://img.shields.io/badge/Python-3.7-blue.svg)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-1.15-orange.svg)
+![Flask](https://img.shields.io/badge/Flask-2.2-green.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-- **AI-Powered Detection**: Uses URLNet deep learning model for URL classification
-- **Web Interface**: Beautiful, modern web UI for easy URL analysis
-- **Command-Line Interface**: Batch processing and interactive mode
-- **High Accuracy**: Achieves up to 95.94% accuracy on validation sets
-- **Real-time Analysis**: Fast URL classification with confidence scores
+## ✨ Features
+
+- 🤖 **AI-Powered Detection**: Uses URLNet deep learning model for URL classification
+- 🌐 **Modern Web Interface**: Beautiful, responsive web UI for easy URL analysis
+- 💻 **Command-Line Interface**: Batch processing and interactive mode
+- 📊 **High Accuracy**: Achieves up to **95.94% accuracy** on validation sets
+- ⚡ **Real-time Analysis**: Fast URL classification with confidence scores
+- 📱 **QR Code Generation**: Generate QR codes for analyzed URLs
 
 ## 📋 Requirements
 
-- Python 3.7+
-- TensorFlow 1.15.0
-- Flask 2.2.3
+- **Python 3.7** (required for TensorFlow 1.15 compatibility)
+- **TensorFlow 1.15.0**
+- **Flask 2.2.3**
 - See `requirements.txt` for complete dependency list
 
 ## 🚀 Quick Start
@@ -26,123 +32,26 @@ git clone <your-repo-url>
 cd url_classifier_latest-2
 ```
 
-### 2. Install Dependencies
+### 2. Set Up Environment
+
+**Using Conda (Recommended):**
 
 ```bash
-# Using pip
-pip install -r requirements.txt
-
-# Or using conda (recommended for TensorFlow 1.15)
+# Create Python 3.7 environment
 conda create -n py37 python=3.7
 conda activate py37
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+**Using pip (if Python 3.7 is already installed):**
+
+```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Verify Installation
-
-```bash
-python test_url_classifier.py
-```
-
-This will test:
-- ✅ All required imports
-- ✅ Model loading capability
-- ✅ Dictionary loading
-
-## 📁 Project Structure
-
-```
-url_classifier_latest-2/
-├── web_interface.py          # Flask web application
-├── interface.py              # Command-line interface
-├── test_url_classifier.py    # Environment testing script
-├── utils.py                  # Utility functions for URL processing
-├── requirements.txt          # Python dependencies
-├── README.md                 # This file
-├── checkpoints/              # Trained model checkpoints
-│   ├── model-81000.*         # Recommended checkpoint
-│   ├── model-100000.*        # Alternative checkpoint
-│   └── model-812500.*        # Alternative checkpoint
-├── dictionaries/             # Character dictionaries
-│   └── full_dataset_bs256chars_dict.p
-└── templates/                # Web interface templates
-    └── index.html            # Web UI
-```
-
-## 🖥️ Usage
-
-### Web Interface (Recommended)
-
-Start the web server:
-
-```bash
-python web_interface.py
-```
-
-Then open your browser and navigate to:
-- **Local**: http://localhost:5000
-- **Network**: http://your-ip-address:5000
-
-The web interface provides:
-- Modern, responsive UI
-- Real-time URL classification
-- Confidence scores and probability breakdowns
-- Detailed analysis results
-
-### Command-Line Interface
-
-#### Interactive Mode
-
-```bash
-python interface.py
-```
-
-Enter URLs one by one for classification.
-
-#### Batch Mode
-
-```bash
-python interface.py --batch https://example.com https://google.com
-```
-
-#### Test Mode
-
-```bash
-python interface.py --test
-```
-
-Runs a predefined set of test URLs.
-
-## 🔧 Configuration
-
-Edit `web_interface.py` or `interface.py` to modify:
-
-```python
-# Model checkpoint (choose from available checkpoints)
-checkpoint_path = "./checkpoints/model-81000"
-
-# Character dictionary path
-char_dict_path = "./dictionaries/full_dataset_bs256chars_dict.p"
-
-# Maximum character length
-max_len_chars = 200
-```
-
-## 📊 Model Performance
-
-Based on training logs:
-
-| Checkpoint | Validation Accuracy | Dataset |
-|------------|-------------------|---------|
-| model-81000 | 95.94% | full_dataset_bs256val_logs |
-| model-85000 | 95.60% | full_datasetval_logs |
-| model-2450 | 94.56% | malicious_bs128_v3val_logs |
-
-**Recommended**: Use `model-81000` for best performance.
-
-## 🧪 Testing
-
-Run the test suite to verify your environment:
 
 ```bash
 python test_url_classifier.py
@@ -167,31 +76,164 @@ Expected output:
 🎉 All tests passed! Your URL classifier environment is ready.
 ```
 
-## 🌐 Making the Web Interface Public
+## 📁 Project Structure
 
-### Option 1: Local Network Access
+```
+url_classifier_latest-2/
+├── web_interface.py          # Flask web application (main entry point)
+├── interface.py              # Command-line interface
+├── test_url_classifier.py    # Environment testing script
+├── utils.py                  # Utility functions for URL processing
+├── requirements.txt          # Python dependencies
+├── README.md                 # This file
+│
+├── checkpoints/              # Trained model checkpoints
+│   ├── model-81000.*         # ⭐ Recommended checkpoint (95.94% accuracy)
+│   ├── model-100000.*        # Alternative checkpoint
+│   └── model-812500.*        # Alternative checkpoint
+│
+├── dictionaries/             # Character dictionaries
+│   └── full_dataset_bs256chars_dict.p
+│
+└── templates/                # Web interface templates
+    └── index.html            # Modern web UI
+```
 
-The web interface is already configured to accept connections from your local network. Just run:
+## 🖥️ Usage
+
+### Web Interface (Recommended) 🌐
+
+Start the web server:
 
 ```bash
 python web_interface.py
 ```
 
-Then access it from other devices on the same network using your computer's IP address.
+Then open your browser and navigate to:
+- **Local**: http://localhost:5000
+- **Network**: http://your-ip-address:5000
+
+**Features:**
+- ✨ Modern, responsive UI
+- ⚡ Real-time URL classification
+- 📊 Confidence scores and probability breakdowns
+- 🎨 Beautiful gradient design
+
+### Command-Line Interface 💻
+
+#### Interactive Mode
+
+```bash
+python interface.py
+```
+
+Enter URLs one by one for classification. Type `quit` to exit.
+
+#### Batch Mode
+
+```bash
+python interface.py --batch https://example.com https://google.com
+```
+
+#### Test Mode
+
+```bash
+python interface.py --test
+```
+
+Runs a predefined set of test URLs.
+
+#### Generate QR Codes
+
+```python
+# In interface.py, set generate_qr=True
+python interface.py --batch https://example.com
+```
+
+## 🔧 Configuration
+
+Edit `web_interface.py` or `interface.py` to modify settings:
+
+```python
+# Model checkpoint (choose from available checkpoints)
+checkpoint_path = "./checkpoints/model-81000"  # Recommended
+
+# Character dictionary path
+char_dict_path = "./dictionaries/full_dataset_bs256chars_dict.p"
+
+# Maximum character length for URL processing
+max_len_chars = 200
+```
+
+### Available Checkpoints
+
+| Checkpoint | Validation Accuracy | Notes |
+|------------|---------------------|-------|
+| **model-81000** | **95.94%** | ⭐ Recommended - Best performance |
+| model-100000 | ~95.6% | Alternative option |
+| model-812500 | ~95.6% | Alternative option |
+
+## 📊 Model Performance
+
+Based on training logs (`best_checkpoints_summary.csv`):
+
+| Dataset | Best Step | Accuracy |
+|---------|-----------|----------|
+| full_dataset_bs256val_logs | 81000 | **95.94%** |
+| full_datasetval_logs | 85000 | 95.60% |
+| malicious_bs128_v3val_logs | 2450 | 94.56% |
+
+**Recommended**: Use `model-81000` for best performance.
+
+## 🧪 Testing
+
+Run the comprehensive test suite:
+
+```bash
+python test_url_classifier.py
+```
+
+This verifies:
+- ✅ All required Python packages are installed
+- ✅ Model files can be loaded
+- ✅ Dictionary files are accessible
+- ✅ Environment is properly configured
+
+## 🌐 Making the Web Interface Public
+
+### Option 1: Local Network Access
+
+The web interface is already configured to accept connections from your local network:
+
+```bash
+python web_interface.py
+```
+
+Access from other devices on the same network using your computer's IP address:
+- Find your IP: `ipconfig` (Windows) or `ifconfig` (Linux/Mac)
+- Access: `http://your-ip-address:5000`
 
 ### Option 2: Using ngrok (Temporary Public Access)
 
 1. Install ngrok: https://ngrok.com/download
 2. Install pyngrok: `pip install pyngrok`
-3. Run the deployment script (if available)
+3. Run ngrok: `ngrok http 5000`
+4. Share the public URL provided by ngrok
 
 ### Option 3: Production Deployment
 
 For production use, consider:
-- Using a production WSGI server (e.g., Gunicorn, uWSGI)
-- Setting up proper firewall rules
-- Using HTTPS with SSL certificates
-- Deploying on cloud platforms (AWS, GCP, Azure)
+- **WSGI Server**: Use Gunicorn or uWSGI instead of Flask's development server
+- **Reverse Proxy**: Set up Nginx as a reverse proxy
+- **HTTPS**: Configure SSL certificates for secure connections
+- **Cloud Platforms**: Deploy on AWS, GCP, Azure, or Heroku
+- **Docker**: Containerize the application for easy deployment
+
+**Example with Gunicorn:**
+```bash
+pip install gunicorn
+gunicorn -w 4 -b 0.0.0.0:5000 web_interface:app
+```
 
 ## 📝 API Usage
 
@@ -217,29 +259,81 @@ The web interface provides a REST API endpoint:
 }
 ```
 
+**Example with curl:**
+```bash
+curl -X POST http://localhost:5000/classify \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com"}'
+```
+
 ## 🔍 How It Works
 
-1. **URL Preprocessing**: The input URL is processed and converted to character sequences
+1. **URL Preprocessing**: Input URL is processed and converted to character sequences
 2. **Feature Extraction**: Character-level features are extracted using the trained dictionary
-3. **Model Inference**: The URLNet model classifies the URL as BENIGN or MALICIOUS
+3. **Model Inference**: URLNet model classifies the URL as BENIGN or MALICIOUS
 4. **Confidence Calculation**: Softmax probabilities are calculated for both classes
 5. **Result Display**: Results are shown with confidence scores and probability breakdowns
+
+### Architecture
+
+- **URLNet**: Deep learning architecture for URL classification
+- **Character-level Embedding**: Uses character sequences for feature extraction
+- **CNN-based**: Convolutional neural networks for pattern recognition
 
 ## 🛠️ Development
 
 ### Project Components
 
-- **URLNet Architecture**: Deep learning model for URL classification
-- **Character-level Embedding**: Uses character sequences for feature extraction
-- **Flask Backend**: RESTful API for URL classification
-- **Modern Frontend**: Responsive web interface with real-time updates
+- **`utils.py`**: Core utility functions for URL processing and model operations
+  - URL parsing and tokenization
+  - Character sequence conversion
+  - Model input preparation
 
-### Key Files
+- **`web_interface.py`**: Flask application with REST API
+  - Model loading and management
+  - URL classification endpoint
+  - Web server configuration
 
-- `utils.py`: Core utility functions for URL processing and model operations
-- `web_interface.py`: Flask application with REST API
-- `interface.py`: Command-line interface with batch processing support
-- `templates/index.html`: Modern web UI
+- **`interface.py`**: Command-line interface
+  - Interactive and batch modes
+  - QR code generation
+  - Result formatting
+
+- **`templates/index.html`**: Modern web UI
+  - Responsive design
+  - Real-time updates
+  - Beautiful gradient styling
+
+### Key Functions
+
+- `load_model()`: Loads the trained TensorFlow model
+- `predict_url()`: Classifies a single URL
+- `char_id_x()`: Converts URLs to character ID sequences
+- `pad_seq_in_word()`: Pads sequences to fixed length
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**1. TensorFlow import errors:**
+```bash
+# Ensure Python 3.7 is used
+python --version  # Should show 3.7.x
+```
+
+**2. Model loading fails:**
+- Check that checkpoint files exist in `./checkpoints/`
+- Verify checkpoint path in configuration
+
+**3. Dictionary loading fails:**
+- Check that dictionary file exists in `./dictionaries/`
+- Verify dictionary path in configuration
+
+**4. Port already in use:**
+```bash
+# Change port in web_interface.py
+app.run(host='0.0.0.0', port=8080)  # Use different port
+```
 
 ## 📄 License
 
@@ -247,19 +341,34 @@ The web interface provides a REST API endpoint:
 
 ## 👤 Author
 
-Kyle Lu
+**Kyle Lu**
 
 ## 🙏 Acknowledgments
 
 - URLNet architecture for URL classification
 - TensorFlow team for the deep learning framework
 - Flask team for the web framework
+- All contributors and testers
 
-## 📞 Support
+## 📞 Support & Contributing
 
-For issues, questions, or contributions, please open an issue on GitHub.
+- **Issues**: Open an issue on GitHub for bugs or feature requests
+- **Contributions**: Pull requests are welcome!
+- **Questions**: Check existing issues or create a new one
+
+## 📚 Additional Resources
+
+- [TensorFlow 1.15 Documentation](https://www.tensorflow.org/versions/r1.15/api_docs)
+- [Flask Documentation](https://flask.palletsprojects.com/)
+- [URLNet Paper](https://arxiv.org/abs/1802.03162)
 
 ---
 
-**Note**: This project uses TensorFlow 1.15.0, which requires Python 3.7. Make sure your environment is properly configured before installation.
+**⚠️ Important Notes:**
 
+- This project uses **TensorFlow 1.15.0**, which requires **Python 3.7**
+- The model checkpoints are large files (~8.8MB each)
+- Ensure sufficient disk space for model files and dictionaries
+- For production use, consider using a production WSGI server instead of Flask's development server
+
+**🎉 Happy URL Classifying!**

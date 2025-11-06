@@ -1,58 +1,51 @@
-# Core Dependencies for URL Classifier
-# Python 3.7+ required
+# ============================================
+# URL Classifier - Requirements
+# Python 3.7 required (TensorFlow 1.15 compatibility)
+# ============================================
 
-# Web Framework
+# ========== Core Dependencies ==========
+# Web Framework (for web_interface.py)
 Flask==2.2.3
 Werkzeug==2.2.3
+MarkupSafe==2.1.5
 
-# Deep Learning Framework
+# Deep Learning Framework (required by all modules)
 tensorflow==1.15.0
 tensorflow-estimator==1.15.1
 tflearn==0.5.0
 
-# Scientific Computing
+# Scientific Computing (required by utils.py and all modules)
 numpy==1.21.6
-scipy==1.7.3
 
-# Data Processing
-pandas==1.3.5
+# QR Code Generation (for interface.py and notebooks)
+qrcode==7.4.2
+Pillow==9.5.0
 
-# Machine Learning Utilities
-scikit-learn==1.0.2
-
-# TensorFlow Support Libraries
-Keras-Applications==1.0.8
-Keras-Preprocessing==1.1.2
-h5py==3.8.0
-tensorboard==1.15.0
-
-# TensorFlow Core Dependencies
+# ========== TensorFlow 1.15 Dependencies ==========
+# These are required for TensorFlow 1.15.0 to work properly
 absl-py==2.1.0
 astor==0.8.1
 gast==0.2.2
 google-pasta==0.2.0
 grpcio==1.62.3
+h5py==3.8.0
+Keras-Applications==1.0.8
+Keras-Preprocessing==1.1.2
 opt-einsum==3.3.0
 protobuf==3.20.3
+tensorboard==1.15.0
 termcolor==2.3.0
 wrapt==1.16.0
 six==1.17.0
 
-# QR Code Generation (for interface.py)
-qrcode==7.4.2
-Pillow==9.5.0
+# ========== Optional Dependencies ==========
+# For data processing (if needed for future features)
+# pandas==1.3.5
+# scipy==1.7.3
+# scikit-learn==1.0.2
 
-# HTTP Requests
-requests==2.31.0
-urllib3==2.0.7
-certifi==2024.8.30
-
-# Utilities
-MarkupSafe==2.1.5
-packaging==23.2
-typing_extensions==4.7.1
-
-# Optional: Jupyter Notebook Support (if using URLNet_Test_Interface.ipynb)
+# For Jupyter Notebook support (URLNet_Test_Interface.ipynb)
+# Uncomment if you want to use Jupyter notebooks:
 # ipykernel==6.16.2
 # ipython==7.33.0
 # jupyter-client==7.3.4
@@ -60,3 +53,14 @@ typing_extensions==4.7.1
 # matplotlib==3.5.3
 # matplotlib-inline==0.1.7
 # seaborn==0.12.2
+
+# For HTTP requests (if needed for future features)
+# requests==2.31.0
+# urllib3==2.0.7
+# certifi==2024.8.30
+
+# ========== Installation Notes ==========
+# 1. Create conda environment: conda create -n py37 python=3.7
+# 2. Activate: conda activate py37
+# 3. Install: pip install -r requirements.txt
+# 4. Verify: python test_url_classifier.py
